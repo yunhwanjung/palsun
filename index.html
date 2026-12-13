@@ -59,6 +59,19 @@
     font-size:14px;padding:9px 26px;border-radius:999px;cursor:pointer;text-decoration:none;margin-top:22px}
   .btn.fill{background:var(--accent);border-color:var(--accent);color:#fff}
 
+  /* 마음 전하실 곳 */
+  .gift p.soft-text{margin-bottom:22px}
+  .acct{border:1px solid var(--line);border-radius:6px;background:var(--card);text-align:left;overflow:hidden}
+  .acct summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--accent-soft);font-size:14px;text-align:center;position:relative}
+  .acct summary::-webkit-details-marker{display:none}
+  .acct summary::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+  .acct[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  .acct .row{display:flex;align-items:center;gap:10px;padding:14px 14px;font-size:14px}
+  .acct .row + .row{border-top:1px dashed var(--line)}
+  .acct .row span{color:var(--soft);font-size:13px;min-width:48px;white-space:nowrap}
+  .acct .row b{font-weight:400;flex:1;white-space:nowrap}
+  .acct .copy{border:1px solid #cfc6ba;background:#fff;color:var(--ink);font-family:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none}
+
   /* 사진 */
   .photo{margin:0 -32px 34px;aspect-ratio:4/5;background:#ece6dd;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--soft);font-size:13px}
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -213,6 +226,18 @@
     </div>
   </section>
 
+  <!-- 마음 전하실 곳 -->
+  <section class="gift">
+    <h2 class="reveal">마음 전하실 곳</h2>
+    <p class="soft-text reveal">축하의 마음을 전하실 분을 위해<br>계좌번호를 안내해 드립니다.</p>
+    <details class="acct reveal" open>
+      <summary>계좌번호</summary>
+      <div class="row"><span>예금주</span><b>김기중</b></div>
+      <div class="row"><span>우리은행</span><b>1002-530-866798</b>
+        <button class="copy" data-copy="우리은행 1002-530-866798 김기중">계좌번호 복사</button></div>
+    </details>
+  </section>
+
   <!-- 축하 편지 -->
   <section class="letter-sec">
     <img class="sprig reveal" src="img/sprig.jpg" alt="">
@@ -360,6 +385,14 @@
   }
   document.getElementById("rsvpForm").onsubmit = e => { e.preventDefault(); send(e.target, "rsvp"); };
   document.getElementById("letterForm").onsubmit = e => { e.preventDefault(); send(e.target, "letter"); };
+
+  // 계좌번호 복사
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    const v = b.dataset.copy;
+    try { await navigator.clipboard.writeText(v); }
+    catch (e) { const t = document.createElement("textarea"); t.value = v; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    toast("계좌번호를 복사했습니다");
+  });
 
   // 주소 복사
   document.getElementById("copyLink").onclick = async () => {
