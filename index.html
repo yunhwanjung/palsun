@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>김용택님의 팔순 잔치에 초대합니다</title>
+<meta name="description" content="2026년 12월 27일(주일) 오후 5시 30분 · 파크루안 역삼점">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김용택님의 팔순 잔치에 초대합니다">
+<meta property="og:description" content="2026년 12월 27일(주일) 오후 5시 30분 · 파크루안 역삼점">
+<meta property="og:image" content="https://yunhwanjung.github.io/palsun/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yunhwanjung.github.io/palsun/">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ec; --ink:#4b4541; --soft:#8a817a; --line:#e3dcd2;
+    --accent:#b4545d; --accent-soft:#f1dfdf; --card:#fbf9f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:#e9e4dc;color:var(--ink);font-family:"Gowun Batang",serif;line-height:1.9;font-size:15px;word-break:keep-all}
+  .wrap{max-width:440px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  section{padding:64px 32px;text-align:center}
+  h2{font-weight:400;color:var(--accent);font-size:17px;letter-spacing:.12em;margin-bottom:28px}
+  .brush{font-family:"Nanum Brush Script",cursive}
+
+  /* 인트로 */
+  #intro{position:fixed;inset:0;background:var(--paper);z-index:50;display:flex;align-items:center;justify-content:center;
+    transition:opacity 1s ease .2s}
+  #intro p{color:var(--accent);opacity:0;animation:fadein 1.4s ease .2s forwards;text-align:center;font-size:15px;line-height:1.8}
+  #intro.hide{opacity:0;pointer-events:none}
+  @keyframes fadein{to{opacity:1}}
+
+  /* 표지 */
+  .cover{padding:0 0 70px;min-height:100svh;display:flex;flex-direction:column}
+  .cover .flowers{width:100%;display:block;mix-blend-mode:multiply;margin-bottom:-12%}
+  .cover h1{font-family:"Nanum Brush Script",cursive;font-weight:400;font-size:50px;line-height:1.25;color:#3c3633;margin-top:4px}
+  .cover h1 em{font-style:normal;color:var(--accent)}
+  .cover .when{margin-top:auto;padding-top:56px;font-size:15px;line-height:1.8}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  .divider{width:1px;height:46px;background:var(--line);margin:30px auto}
+  .sprig{width:84px;mix-blend-mode:multiply;opacity:.9;display:block;margin:0 auto 14px}
+
+  .invite p{font-size:15.5px;line-height:2.1}
+  .family{margin-top:8px;font-size:15.5px}
+  .family b{font-weight:700;margin:0 2px}
+  .family small{color:var(--soft);font-size:13px;margin-right:6px}
+
+  .btn{display:inline-block;border:1px solid #cfc6ba;background:transparent;color:var(--ink);font-family:inherit;
+    font-size:14px;padding:9px 26px;border-radius:999px;cursor:pointer;text-decoration:none;margin-top:22px}
+  .btn.fill{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* 사진 */
+  .photo{margin:0 -32px 34px;aspect-ratio:4/5;background:#ece6dd;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--soft);font-size:13px}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo img.ph{width:110px;height:auto;mix-blend-mode:multiply;margin-bottom:10px}
+
+  /* 달력 */
+  .date-title{font-size:17px;margin-bottom:22px}
+  .cal{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 4px 12px}
+  .cal table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .cal th{font-weight:400;color:var(--soft);font-size:12px;padding-bottom:10px}
+  .cal td{height:38px}
+  .cal .sun{color:var(--accent)}
+  .cal .day{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff}
+  .count{display:flex;justify-content:center;gap:18px;margin:30px 0 14px}
+  .count div{min-width:46px}
+  .count b{display:block;font-size:24px;font-weight:400;line-height:1.3}
+  .count span{font-size:11px;color:var(--soft);letter-spacing:.05em}
+  .count i{font-style:normal;align-self:flex-start;padding-top:4px;color:#c9bfb3}
+  .dday{font-size:15px}
+  .dday em{font-style:normal;color:var(--accent)}
+
+  /* 오시는 길 */
+  .addr b{font-size:17px;font-weight:700;display:block}
+  .addr span{font-size:14px;color:var(--soft)}
+  .addr a{color:var(--soft)}
+  .map{display:block;margin:24px -32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .map img{width:100%;display:block}
+  .maplinks{display:flex;margin:0 -32px;border-bottom:1px solid var(--line);background:var(--card)}
+  .maplinks a{flex:1;padding:13px 0;font-size:13.5px;color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px}
+  .maplinks a+a{border-left:1px solid var(--line)}
+  .maplinks i{width:16px;height:16px;border-radius:4px;display:inline-block}
+  .way{text-align:left;margin-top:34px}
+  .way h3{font-size:15px;color:var(--accent);font-weight:700;margin-bottom:4px}
+  .way p{font-size:14.5px;margin-bottom:22px;line-height:1.8}
+
+  /* 편지 · 참석 */
+  .soft-text{font-size:15px;line-height:2.05}
+  .letters{margin-top:26px;text-align:left;display:grid;gap:10px}
+  .letter{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.75}
+  .letter b{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+
+  footer{padding:50px 30px 70px;text-align:center;color:var(--soft);font-size:13px;line-height:1.9}
+  footer .btn{margin-top:18px}
+
+  /* 팝업 */
+  .modal{position:fixed;inset:0;background:rgba(40,34,30,.45);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .modal.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:440px;max-height:92svh;overflow:auto;border-radius:18px 18px 0 0;padding:26px 22px 28px;
+    animation:up .3s ease}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .sheet header h4{font-size:17px;font-weight:700}
+  .close{background:none;border:0;font-size:24px;line-height:1;color:var(--soft);cursor:pointer;padding:4px}
+  .field{margin-bottom:16px;text-align:left}
+  .field label.t{display:block;font-size:13.5px;margin-bottom:6px}
+  .field label.t sup{color:var(--accent)}
+  .field input[type=text],.field input[type=tel],.field input[type=number],.field textarea{
+    width:100%;border:1px solid #ddd6cc;border-radius:8px;padding:11px 12px;font:inherit;font-size:15px;background:#fdfcfa;color:var(--ink)}
+  .field textarea{min-height:110px;resize:vertical;line-height:1.7}
+  .seg{display:flex;gap:8px}
+  .seg label{flex:1}
+  .seg input{position:absolute;opacity:0}
+  .seg span{display:block;text-align:center;border:1px solid #ddd6cc;border-radius:8px;padding:10px 0;font-size:14.5px;cursor:pointer;background:#fdfcfa}
+  .seg input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+  .agree{font-size:13px;display:flex;gap:8px;align-items:flex-start;text-align:left;margin:6px 0 8px}
+  .agree input{margin-top:5px;accent-color:var(--accent)}
+  .policy{background:#f6f3ef;border-radius:8px;padding:11px 13px;font-size:12px;color:var(--soft);text-align:left;line-height:1.7;margin-bottom:18px}
+  .submit{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-size:16px;padding:14px;cursor:pointer}
+  .submit:disabled{opacity:.5}
+  .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:rgba(50,44,40,.9);color:#fff;font-size:14px;
+    padding:10px 18px;border-radius:999px;z-index:80;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<div id="intro"><p>김용택님의<br>팔순 잔치에 초대합니다</p></div>
+
+<main class="wrap">
+
+  <!-- 표지 -->
+  <section class="cover">
+    <img class="flowers" src="img/cover-flowers.jpg" alt="">
+    <h1 class="reveal"><em>김용택</em>님의<br>팔순 잔치에<br>초대합니다</h1>
+    <p class="when reveal">2026년 12월 27일 주일 오후 5시 30분<br>파크루안 역삼점 · 아세아타워 지하 1층</p>
+  </section>
+
+  <!-- 모시는 글 -->
+  <section class="invite">
+    <img class="sprig reveal" src="img/sprig.jpg" alt="">
+    <h2 class="reveal">모시는 글</h2>
+    <p class="reveal">
+      한평생 가족을 위해<br>
+      묵묵히 걸어오신 아버지께서<br>
+      어느덧 여든 번째 생신을 맞으셨습니다.<br><br>
+      그동안 베풀어 주신 사랑에 감사하며<br>
+      귀한 분들을 모시고<br>
+      조촐한 잔치 자리를 마련하였습니다.<br><br>
+      바쁘시더라도 오셔서<br>
+      자리를 빛내 주시면 감사하겠습니다.
+    </p>
+    <div class="divider"></div>
+    <p class="family reveal"><small>자녀</small><b>김병희</b> · <b>김정희</b> · <b>김기중</b> <small style="margin:0 0 0 4px">올림</small></p>
+  </section>
+
+  <!-- 행사일 -->
+  <section class="dateinfo">
+    <h2 class="reveal">행사일</h2>
+    <div class="photo reveal" id="mainPhoto">
+      <img class="ph" src="img/sprig.jpg" alt="">
+      사진은 곧 들어갑니다
+    </div>
+    <p class="date-title reveal">2026년 12월 27일 주일 오후 5시 30분</p>
+    <div class="cal reveal">
+      <table>
+        <thead><tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
+        <tbody id="calBody"></tbody>
+      </table>
+    </div>
+    <div class="count reveal" id="count">
+      <div><b id="cD">0</b><span>DAYS</span></div><i>:</i>
+      <div><b id="cH">0</b><span>HOUR</span></div><i>:</i>
+      <div><b id="cM">0</b><span>MIN</span></div><i>:</i>
+      <div><b id="cS">0</b><span>SEC</span></div>
+    </div>
+    <p class="dday reveal" id="ddayText">김용택님의 팔순 잔치가 <em id="dN">0</em>일 남았습니다</p>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="location">
+    <h2 class="reveal">오시는 길</h2>
+    <div class="addr reveal">
+      <b>파크루안 역삼점</b>
+      <span>서울 강남구 논현로 430 아세아타워 지하 1층</span><br>
+      <span><a href="tel:025625565">02-562-5565</a></span>
+    </div>
+    <a class="map reveal" href="https://map.kakao.com/link/map/25155819" target="_blank" rel="noopener">
+      <img src="img/map.png" alt="파크루안 역삼점 약도 (카카오맵)">
+    </a>
+    <div class="maplinks">
+      <a href="https://map.naver.com/p/search/%ED%8C%8C%ED%81%AC%EB%A3%A8%EC%95%88%20%EC%97%AD%EC%82%BC%EC%A0%90" target="_blank" rel="noopener"><i style="background:#03c75a"></i>네이버지도</a>
+      <a href="https://map.kakao.com/link/to/25155819" target="_blank" rel="noopener"><i style="background:#fee500"></i>카카오맵 길찾기</a>
+    </div>
+    <div class="way reveal">
+      <h3>지하철</h3>
+      <p>2호선 역삼역 1번 출구 도보 약 2분</p>
+      <h3>버스</h3>
+      <p>영동중앙교회 정류장 하차 후 도보 약 2분</p>
+      <h3>자가용</h3>
+      <p>내비게이션에 ‘파크루안’ 또는 ‘아세아타워빌딩’ 검색<br>건물 주차장 이용 (저녁 5시간 무료)</p>
+    </div>
+  </section>
+
+  <!-- 축하 편지 -->
+  <section class="letter-sec">
+    <img class="sprig reveal" src="img/sprig.jpg" alt="">
+    <h2 class="reveal">축하 편지</h2>
+    <p class="soft-text reveal">가족을 위하여 묵묵히 걸어오신 여정에<br>존경과 감사의 마음을 전해 주세요.</p>
+    <button class="btn reveal" data-open="letterModal">편지 쓰기</button>
+  </section>
+
+  <!-- 참석 여부 -->
+  <section class="rsvp">
+    <h2 class="reveal">참석 여부</h2>
+    <p class="soft-text reveal">
+      한 분 한 분 귀하게 모실 수 있도록<br>
+      여쭙는 것이니,<br>
+      참석의 부담은 갖지 마시고<br>
+      참석 의사를 전해 주시면 감사하겠습니다.
+    </p>
+    <button class="btn fill reveal" data-open="rsvpModal">참석 여부 전달하기</button>
+  </section>
+
+  <footer>
+    김용택님의 팔순을<br>함께 축하해 주셔서 감사합니다.
+    <br><button class="btn" id="copyLink">초대장 주소 복사하기</button>
+  </footer>
+</main>
+
+<!-- 참석 여부 팝업 -->
+<div class="modal" id="rsvpModal" aria-hidden="true">
+  <form class="sheet" id="rsvpForm" autocomplete="on">
+    <header><h4>참석 여부 전달하기</h4><button type="button" class="close" data-close>&times;</button></header>
+    <div class="field">
+      <label class="t">참석 여부<sup>*</sup></label>
+      <div class="seg">
+        <label><input type="radio" name="attend" value="참석" checked><span>참석</span></label>
+        <label><input type="radio" name="attend" value="불참"><span>불참</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="t" for="rName">성함<sup>*</sup></label><input type="text" id="rName" name="name" required maxlength="30"></div>
+    <div class="field"><label class="t" for="rPhone">연락처</label><input type="tel" id="rPhone" name="phone" inputmode="tel" maxlength="20" placeholder="010-0000-0000"></div>
+    <div class="field attend-only"><label class="t" for="rCount">본인 외 동반 인원</label><input type="number" id="rCount" name="companions" min="0" max="20" value="0" inputmode="numeric"></div>
+    <div class="field attend-only">
+      <label class="t">식사 여부</label>
+      <div class="seg">
+        <label><input type="radio" name="meal" value="식사" checked><span>식사</span></label>
+        <label><input type="radio" name="meal" value="안 함"><span>안 함</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="t" for="rMsg">남기실 말씀</label><input type="text" id="rMsg" name="memo" maxlength="200"></div>
+    <label class="agree"><input type="checkbox" name="agree" required> 개인정보 수집 및 이용에 동의합니다 (필수)</label>
+    <div class="policy">참석 여부 전달을 위한 개인정보 수집·이용 안내<br>수집 항목: 성함, 연락처<br>보유 기간: 행사 종료 후 지체 없이 삭제</div>
+    <button class="submit" type="submit">참석 여부 전달하기</button>
+  </form>
+</div>
+
+<!-- 편지 팝업 -->
+<div class="modal" id="letterModal" aria-hidden="true">
+  <form class="sheet" id="letterForm">
+    <header><h4>축하 편지 쓰기</h4><button type="button" class="close" data-close>&times;</button></header>
+    <div class="field"><label class="t" for="lName">보내는 분<sup>*</sup></label><input type="text" id="lName" name="name" required maxlength="30"></div>
+    <div class="field"><label class="t" for="lBody">편지<sup>*</sup></label><textarea id="lBody" name="letter" required maxlength="1000" placeholder="김용택님께 전하고 싶은 마음을 적어 주세요."></textarea></div>
+    <button class="submit" type="submit">편지 보내기</button>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // 답변을 받을 구글 앱스 스크립트 주소 (연결 전에는 비워 둠)
+  const ENDPOINT = "";
+  const EVENT = new Date("2026-12-27T17:30:00+09:00");
+
+  // 인트로
+  window.addEventListener("load", () => setTimeout(() => document.getElementById("intro").classList.add("hide"), 1900));
+
+  // 스크롤하면 천천히 나타나기
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold: .15});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // 2026년 12월 달력
+  (function(){
+    const first = new Date(2026, 11, 1).getDay(), last = 31;
+    let html = "<tr>", col = 0;
+    for (let i = 0; i < first; i++, col++) html += "<td></td>";
+    for (let d = 1; d <= last; d++, col++) {
+      if (col && col % 7 === 0) html += "</tr><tr>";
+      const cls = col % 7 === 0 ? ' class="sun"' : "";
+      html += d === 27 ? '<td><span class="day">27</span></td>' : `<td${cls}>${d}</td>`;
+    }
+    while (col % 7) { html += "<td></td>"; col++; }
+    document.getElementById("calBody").innerHTML = html + "</tr>";
+  })();
+
+  // 카운트다운
+  function tick(){
+    const ms = EVENT - new Date();
+    if (ms <= 0) {
+      document.getElementById("count").style.display = "none";
+      document.getElementById("ddayText").innerHTML = "오늘은 김용택님의 <em>팔순 잔치</em> 날입니다";
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    document.getElementById("cD").textContent = Math.floor(s / 86400);
+    document.getElementById("cH").textContent = Math.floor(s % 86400 / 3600);
+    document.getElementById("cM").textContent = Math.floor(s % 3600 / 60);
+    document.getElementById("cS").textContent = s % 60;
+    const kst = new Date(Date.now() + 9 * 3600e3), today = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
+    document.getElementById("dN").textContent = Math.round((Date.UTC(2026, 11, 27) - today) / 86400e3);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // 토스트
+  function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2400); }
+
+  // 팝업 열고 닫기
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => document.getElementById(b.dataset.open).classList.add("open"));
+  document.querySelectorAll(".modal").forEach(m => {
+    m.addEventListener("click", e => { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("open"); });
+  });
+
+  // 불참이면 동반 인원·식사 칸 숨김
+  document.querySelectorAll('input[name=attend]').forEach(r => r.onchange = () => {
+    const show = document.querySelector('input[name=attend]:checked').value === "참석";
+    document.querySelectorAll(".attend-only").forEach(f => f.style.display = show ? "" : "none");
+  });
+
+  // 보내기 (구글 시트로)
+  async function send(form, type){
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.type = type;
+    if (type === "rsvp" && data.attend === "불참") { data.companions = ""; data.meal = ""; }
+    const btn = form.querySelector(".submit");
+    if (!ENDPOINT) { toast("시안이라 아직 저장되지 않아요"); return; }
+    btn.disabled = true;
+    try {
+      await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(data) });
+      form.reset();
+      form.closest(".modal").classList.remove("open");
+      toast(type === "rsvp" ? "참석 여부가 전달되었습니다. 감사합니다." : "편지가 전달되었습니다. 감사합니다.");
+    } catch (e) {
+      toast("전송에 실패했어요. 잠시 후 다시 시도해 주세요.");
+    } finally { btn.disabled = false; }
+  }
+  document.getElementById("rsvpForm").onsubmit = e => { e.preventDefault(); send(e.target, "rsvp"); };
+  document.getElementById("letterForm").onsubmit = e => { e.preventDefault(); send(e.target, "letter"); };
+
+  // 주소 복사
+  document.getElementById("copyLink").onclick = async () => {
+    const url = "https://yunhwanjung.github.io/palsun/";
+    try { await navigator.clipboard.writeText(url); }
+    catch (e) { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    toast("초대장 주소를 복사했습니다");
+  };
+</script>
+</body>
+</html>
