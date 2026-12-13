@@ -280,8 +280,10 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // 답변을 받을 구글 앱스 스크립트 주소 (연결 전에는 비워 둠)
-  const ENDPOINT = "";
+  // 답변은 구글 설문지로 보내고, 설문지가 구글 시트("팔순 잔치 참석 명단")에 쌓는다
+  const ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSfME6gd0JwnoRj0k4TsVqDLYQWaWhpaVopkrsZe_yB5FfdeVw/formResponse";
+  const ENTRY = { type:"entry.1173369466", attend:"entry.540320049", name:"entry.261705734", phone:"entry.1432494023",
+                  companions:"entry.1450145864", meal:"entry.1736894183", memo:"entry.135036331", letter:"entry.470240187" };
   const EVENT = new Date("2026-12-27T17:30:00+09:00");
 
   // 인트로
@@ -341,13 +343,14 @@
   // 보내기 (구글 시트로)
   async function send(form, type){
     const data = Object.fromEntries(new FormData(form).entries());
-    data.type = type;
+    data.type = type === "rsvp" ? "참석 회신" : "축하 편지";
     if (type === "rsvp" && data.attend === "불참") { data.companions = ""; data.meal = ""; }
+    const body = new URLSearchParams();
+    for (const k in ENTRY) if (data[k] !== undefined && data[k] !== "") body.append(ENTRY[k], data[k]);
     const btn = form.querySelector(".submit");
-    if (!ENDPOINT) { toast("시안이라 아직 저장되지 않아요"); return; }
     btn.disabled = true;
     try {
-      await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(data) });
+      await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body });
       form.reset();
       form.closest(".modal").classList.remove("open");
       toast(type === "rsvp" ? "참석 여부가 전달되었습니다. 감사합니다." : "편지가 전달되었습니다. 감사합니다.");
