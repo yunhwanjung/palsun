@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#f6f2ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#f6f2ec; --ink:#4b4541; --soft:#8a817a; --line:#e3dcd2;
@@ -24,17 +24,17 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{background:#e9e4dc;color:var(--ink);font-family:"Gowun Batang",serif;line-height:1.9;font-size:15px;word-break:keep-all}
+  body{background:#e9e4dc;color:var(--ink);font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.9;font-size:16px;word-break:keep-all}
   .wrap{max-width:440px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   section{padding:64px 32px;text-align:center}
-  h2{font-weight:400;color:var(--accent);font-size:17px;letter-spacing:.12em;margin-bottom:28px}
+  h2{font-weight:800;color:var(--accent);font-size:17px;letter-spacing:.12em;margin-bottom:28px}
   .brush{font-family:"Nanum Brush Script",cursive}
 
   /* 인트로 */
   #intro{position:fixed;inset:0;background:var(--paper);z-index:50;display:flex;align-items:center;justify-content:center;
     transition:opacity 1s ease .2s}
-  #intro p{color:var(--accent);opacity:0;animation:fadein 1.4s ease .2s forwards;text-align:center;font-size:15px;line-height:1.8}
+  #intro p{color:var(--accent);opacity:0;animation:fadein 1.4s ease .2s forwards;text-align:center;font-size:16px;line-height:1.8}
   #intro.hide{opacity:0;pointer-events:none}
   @keyframes fadein{to{opacity:1}}
 
@@ -43,16 +43,16 @@
   .cover .flowers{width:100%;display:block;mix-blend-mode:multiply;margin-bottom:-12%}
   .cover h1{font-family:"Nanum Brush Script",cursive;font-weight:400;font-size:50px;line-height:1.25;color:#3c3633;margin-top:4px}
   .cover h1 em{font-style:normal;color:var(--accent)}
-  .cover .when{margin-top:auto;padding-top:56px;font-size:15px;line-height:1.8}
+  .cover .when{margin-top:auto;padding-top:56px;font-size:16px;line-height:1.8}
   .reveal{opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s ease}
   .reveal.on{opacity:1;transform:none}
 
   .divider{width:1px;height:46px;background:var(--line);margin:30px auto}
   .sprig{width:84px;mix-blend-mode:multiply;opacity:.9;display:block;margin:0 auto 14px}
 
-  .invite p{font-size:15.5px;line-height:2.1}
-  .family{margin-top:8px;font-size:15.5px}
-  .family b{font-weight:700;margin:0 2px}
+  .invite p{font-size:16.5px;line-height:2.1}
+  .family{margin-top:8px;font-size:16.5px}
+  .family b{font-weight:800;margin:0 2px}
   .family small{color:var(--soft);font-size:13px;margin-right:6px}
 
   .btn{display:inline-block;border:1px solid #cfc6ba;background:transparent;color:var(--ink);font-family:inherit;
@@ -66,37 +66,42 @@
   .acct summary::-webkit-details-marker{display:none}
   .acct summary::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
   .acct[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-  .acct .row{display:flex;align-items:center;gap:10px;padding:14px 14px;font-size:14px}
+  .acct .row{display:flex;align-items:center;gap:8px;padding:14px 12px;font-size:14px}
   .acct .row + .row{border-top:1px dashed var(--line)}
-  .acct .row span{color:var(--soft);font-size:13px;min-width:48px;white-space:nowrap}
-  .acct .row b{font-weight:400;flex:1;white-space:nowrap}
+  .acct .row span{color:var(--soft);font-size:13px;min-width:40px;white-space:nowrap;flex:none}
+  .acct .row b{font-weight:800;flex:1;white-space:nowrap}
   .acct .copy{border:1px solid #cfc6ba;background:#fff;color:var(--ink);font-family:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none}
 
   /* 사진 */
   .photo{margin:0 -32px 34px;aspect-ratio:4/5;background:#ece6dd;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--soft);font-size:13px}
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
   .photo img.ph{width:110px;height:auto;mix-blend-mode:multiply;margin-bottom:10px}
+  .photo.art{aspect-ratio:880/1192;background:transparent;position:relative;display:block}
+  .photo.art img{mix-blend-mode:multiply}
+  .art-text{position:absolute;left:0;right:0;top:7%;text-align:center;font-family:"Nanum Brush Script",cursive;font-weight:400;line-height:1}
+  .art-name{display:block;font-size:38px;color:#3c3633}
+  .art-big{display:block;font-size:118px;color:var(--accent);margin-top:2px;letter-spacing:.02em}
 
   /* 달력 */
   .date-title{font-size:17px;margin-bottom:22px}
   .cal{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 4px 12px}
   .cal table{width:100%;border-collapse:collapse;font-size:13.5px}
-  .cal th{font-weight:400;color:var(--soft);font-size:12px;padding-bottom:10px}
+  .cal th{font-weight:800;color:var(--soft);font-size:12px;padding-bottom:10px}
   .cal td{height:38px}
   .cal .sun{color:var(--accent)}
   .cal .day{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;
     background:var(--accent);color:#fff}
-  .count{display:flex;justify-content:center;gap:18px;margin:30px 0 14px}
+  .count{display:flex;justify-content:center;gap:12px;margin:30px 0 14px}
   .count div{min-width:46px}
-  .count b{display:block;font-size:24px;font-weight:400;line-height:1.3}
+  .count b{display:block;font-size:24px;font-weight:800;line-height:1.3}
   .count span{font-size:11px;color:var(--soft);letter-spacing:.05em}
   .count i{font-style:normal;align-self:flex-start;padding-top:4px;color:#c9bfb3}
-  .dday{font-size:15px}
+  .dday{font-size:16px}
   .dday em{font-style:normal;color:var(--accent)}
 
   /* 오시는 길 */
-  .addr b{font-size:17px;font-weight:700;display:block}
-  .addr span{font-size:14px;color:var(--soft)}
+  .addr b{font-size:17px;font-weight:800;display:block}
+  .addr span{font-size:15px;color:var(--soft)}
   .addr a{color:var(--soft)}
   .map{display:block;margin:24px -32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .map img{width:100%;display:block}
@@ -105,11 +110,11 @@
   .maplinks a+a{border-left:1px solid var(--line)}
   .maplinks i{width:16px;height:16px;border-radius:4px;display:inline-block}
   .way{text-align:left;margin-top:34px}
-  .way h3{font-size:15px;color:var(--accent);font-weight:700;margin-bottom:4px}
-  .way p{font-size:14.5px;margin-bottom:22px;line-height:1.8}
+  .way h3{font-size:16px;color:var(--accent);font-weight:800;margin-bottom:4px}
+  .way p{font-size:15.5px;margin-bottom:22px;line-height:1.8}
 
   /* 편지 · 참석 */
-  .soft-text{font-size:15px;line-height:2.05}
+  .soft-text{font-size:16px;line-height:2.05}
   .letters{margin-top:26px;text-align:left;display:grid;gap:10px}
   .letter{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.75}
   .letter b{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
@@ -124,7 +129,7 @@
     animation:up .3s ease}
   @keyframes up{from{transform:translateY(40px);opacity:0}}
   .sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .sheet header h4{font-size:17px;font-weight:700}
+  .sheet header h4{font-size:17px;font-weight:800}
   .close{background:none;border:0;font-size:24px;line-height:1;color:var(--soft);cursor:pointer;padding:4px}
   .field{margin-bottom:16px;text-align:left}
   .field label.t{display:block;font-size:13.5px;margin-bottom:6px}
@@ -136,7 +141,7 @@
   .seg label{flex:1}
   .seg input{position:absolute;opacity:0}
   .seg span{display:block;text-align:center;border:1px solid #ddd6cc;border-radius:8px;padding:10px 0;font-size:14.5px;cursor:pointer;background:#fdfcfa}
-  .seg input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+  .seg input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:800}
   .agree{font-size:13px;display:flex;gap:8px;align-items:flex-start;text-align:left;margin:6px 0 8px}
   .agree input{margin-top:5px;accent-color:var(--accent)}
   .policy{background:#f6f3ef;border-radius:8px;padding:11px 13px;font-size:12px;color:var(--soft);text-align:left;line-height:1.7;margin-bottom:18px}
@@ -181,9 +186,12 @@
   <!-- 행사일 -->
   <section class="dateinfo">
     <h2 class="reveal">행사일</h2>
-    <div class="photo reveal" id="mainPhoto">
-      <img class="ph" src="img/sprig.jpg" alt="">
-      사진은 곧 들어갑니다
+    <div class="photo art reveal" id="mainPhoto">
+      <img src="img/bouquet.jpg" alt="동백과 매화 꽃다발">
+      <div class="art-text">
+        <span class="art-name">김용택님의</span>
+        <span class="art-big">팔순</span>
+      </div>
     </div>
     <p class="date-title reveal">2026년 12월 27일 주일 오후 5시 30분</p>
     <div class="cal reveal">
@@ -222,7 +230,7 @@
       <h3>버스</h3>
       <p>영동중앙교회 정류장 하차 후 도보 약 2분</p>
       <h3>자가용</h3>
-      <p>내비게이션에 ‘파크루안’ 또는 ‘아세아타워빌딩’ 검색<br>건물 주차장 이용 (저녁 5시간 무료)</p>
+      <p>내비게이션에 ‘파크루안’ 또는<br>‘아세아타워빌딩’ 검색<br>건물 주차장 이용 (저녁 5시간 무료)</p>
     </div>
   </section>
 
