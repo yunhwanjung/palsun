@@ -86,6 +86,10 @@
   .art-text{position:absolute;left:0;right:0;top:7%;text-align:center;font-family:"Nanum Brush Script",cursive;font-weight:400;line-height:1}
   .art-name{display:block;font-size:38px;color:#3c3633}
   .art-big{display:block;font-size:118px;color:var(--accent);margin-top:2px;letter-spacing:.02em}
+  .photo.portrait{aspect-ratio:auto;background:transparent;display:block;margin:0 -32px 30px}
+  .photo.portrait .art-text{position:static;margin-bottom:-4px}
+  .photo.portrait img{width:80%;height:auto;margin:0 auto;object-fit:contain;
+    -webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent);mask-image:linear-gradient(to bottom,#000 86%,transparent)}
 
   /* 달력 */
   .date-title{font-size:17px;margin-bottom:22px}
@@ -191,12 +195,12 @@
   <!-- 행사일 -->
   <section class="dateinfo">
     <h2 class="reveal">행사일</h2>
-    <div class="photo art reveal" id="mainPhoto">
-      <img src="img/bouquet.jpg" alt="동백과 매화 꽃다발">
+    <div class="photo portrait reveal" id="mainPhoto">
       <div class="art-text">
         <span class="art-name">김용택님의</span>
         <span class="art-big">팔순</span>
       </div>
+      <img src="img/father-veteran.png" alt="김용택님">
     </div>
     <p class="date-title reveal">2026년 12월 27일 주일 오후 5시 30분</p>
     <div class="cal reveal">
