@@ -44,6 +44,10 @@
   .cover h1{font-family:"Nanum Brush Script",cursive;font-weight:400;font-size:50px;line-height:1.25;color:#3c3633;margin-top:4px}
   .cover h1 em{font-style:normal;color:var(--accent)}
   .cover .when{margin-top:auto;padding-top:56px;font-size:16px;line-height:1.8}
+  .scroll-hint{margin-top:34px;color:var(--accent);font-size:15px;letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;gap:2px;
+    opacity:0;animation:fadein 1s ease 2.6s forwards}
+  .scroll-hint svg{width:26px;height:26px;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
   .reveal{opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s ease}
   .reveal.on{opacity:1;transform:none}
 
@@ -85,9 +89,9 @@
   .photo.art img{mix-blend-mode:multiply}
   .art-text{position:absolute;left:0;right:0;top:7%;text-align:center;font-family:"Nanum Brush Script",cursive;font-weight:400;line-height:1}
   .art-name{display:block;font-size:38px;color:#3c3633}
-  .art-big{display:block;font-size:118px;color:var(--accent);margin-top:2px;letter-spacing:.02em}
+  .art-big{display:block;font-size:115px;color:var(--accent);margin-top:2px;letter-spacing:.02em}
   .photo.portrait{aspect-ratio:auto;background:transparent;display:block;margin:0 -32px 30px}
-  .photo.portrait .art-text{position:static;margin-bottom:-4px}
+  .photo.portrait .art-text{position:static;margin-bottom:15px}
   .photo.portrait img{width:80%;height:auto;margin:0 auto;object-fit:contain;
     -webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent);mask-image:linear-gradient(to bottom,#000 86%,transparent)}
 
@@ -172,6 +176,9 @@
     <img class="flowers" src="img/cover-flowers.jpg" alt="">
     <h1 class="reveal"><em>김용택</em>님의<br>팔순 잔치에<br>초대합니다</h1>
     <p class="when reveal">2026년 12월 27일 주일 오후 5시 30분<br>파크루안 역삼점 · 아세아타워 지하 1층</p>
+    <div class="scroll-hint" aria-hidden="true">아래로 내려주세요
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg>
+    </div>
   </section>
 
   <!-- 모시는 글 -->
@@ -320,6 +327,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<audio id="bgm" src="audio/bgm.mp3" loop preload="auto" playsinline></audio>
 
 <script>
   // 답변은 구글 설문지로 보내고, 설문지가 구글 시트("팔순 잔치 참석 명단")에 쌓는다
@@ -330,6 +338,17 @@
 
   // 인트로
   window.addEventListener("load", () => setTimeout(() => document.getElementById("intro").classList.add("hide"), 1900));
+
+  // 배경음악: 바로 재생을 시도하고, 휴대폰이 막으면 화면을 처음 만질 때 시작해 계속 반복한다
+  (function(){
+    const bgm = document.getElementById("bgm"), evs = ["pointerdown","touchstart","touchend","click","keydown","scroll"];
+    let playing = false;
+    bgm.volume = .6;
+    function start(){ if (playing) return; bgm.play().then(() => { playing = true; evs.forEach(e => removeEventListener(e, start, true)); }).catch(() => {}); }
+    evs.forEach(e => addEventListener(e, start, {capture:true, passive:true}));
+    start();
+    document.addEventListener("visibilitychange", () => { if (!playing) return; document.hidden ? bgm.pause() : bgm.play().catch(() => {}); });
+  })();
 
   // 스크롤하면 천천히 나타나기
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold: .15});
