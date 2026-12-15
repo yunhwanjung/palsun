@@ -134,6 +134,7 @@
 
   footer{padding:50px 30px 70px;text-align:center;color:var(--soft);font-size:13px;line-height:1.9}
   footer .btn{margin-top:18px}
+  footer .credit{margin-top:28px;font-size:11px;color:#b3a9a0;line-height:1.6}
 
   /* 팝업 */
   .modal{position:fixed;inset:0;background:rgba(40,34,30,.45);z-index:60;display:none;align-items:flex-end;justify-content:center}
@@ -285,6 +286,7 @@
   <footer>
     김용택님의 팔순을<br>함께 축하해 주셔서 감사합니다.
     <br><button class="btn" id="copyLink">초대장 주소 복사하기</button>
+    <p class="credit">배경음악: 캐논변주곡(국악) · 한국저작권위원회, 공유마당 (CC BY)</p>
   </footer>
 </main>
 
@@ -327,7 +329,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<audio id="bgm" src="audio/bgm-canon.mp3" loop preload="auto" playsinline></audio>
+<audio id="bgm" src="audio/bgm-canon-gugak.mp3" loop preload="auto" playsinline></audio>
 
 <script>
   // 답변은 구글 설문지로 보내고, 설문지가 구글 시트("팔순 잔치 참석 명단")에 쌓는다
